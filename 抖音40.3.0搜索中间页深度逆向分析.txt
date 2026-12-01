@@ -1,0 +1,130 @@
+======================================================================
+抖音 40.3.0 (versionCode=400301) 搜索中间页深度逆向分析报告
+目标：保留「搜索历史」，去除「猜你想搜」「POI横条(如葡歌KTV)」及「底部双列瀑布流信息流」
+分析工具：craft-anything-cli (android_method_show / android_class_show / android_class_users_find) + DEX 字节码解析
+======================================================================
+
+一、涉及的打包二进制文件与配置文件清单（全部已打入本 ZIP）
+----------------------------------------------------------------------
+1. classes19.dex 【核心主力，几乎所有中间页入口与卡片都在此 DEX】
+   - ContainerIntermediateFragment          : 搜索中间页主容器 Fragment
+   - SearchIntermediateFragment / View      : 搜索中间页外层宿主与 View 壳
+   - SearchMidHistoryCard / Factory         : 原生搜索历史卡片 (cardType = 758327)
+   - SearchMidGuessSearchCard / Factory     : 原生猜你想搜卡片 (cardType = 166816)
+   - LX/0hGG;                               : 原生猜你想搜业务代理 (含"猜你想搜"/"大家都在搜")
+   - LX/0h81; / LX/0h82;                    : 主搜索页预置 FeedModel 懒加载器
+   - LX/0hIb;                               : FeedModel 统一加工出口 (LIZ(FeedModel, "general"))
+   - LX/0h72;                               : Lynx GlobalProps 构造器 (含 BizDowngradeSearchMiddleGuessYouSearch)
+   - LX/0hUH;                               : Cachalot 渲染引擎 (LJJJZ(FeedModel))
+   - LX/0gzq; / Y.AObjectS328S0000000_25    : 读取 SettingsManager / assets/intermediate/*.json 与 Keva("guess_search_switch_status")
+   - SearchMiddleLynxTabFragment            : Lynx Tab 容器兜底
+
+2. classes49.dex 【底部双列瀑布流 Tab 卡片核心】
+   - SearchMiddleNaTabCard                  : 底部双列信息流 Cachalot 卡片 (cardType = 680883)
+   - SearchNativeMiddleViewModel            : 底部双列 Tab ViewModel
+   - SearchMiddlePageTabsResponse           : 底部 Tab 响应模型
+   - LX/1UtH; / LX/1UtK; / LX/1UqN;         : 680883 卡片异步绑定与视图初始化
+
+3. classes48.dex 【底部双列 Pager 与模板 AB 总控】
+   - SearchMiddleTabPagerAdapter            : 底部双列瀑布流 ViewPager2 Adapter (getItemCount)
+   - SearchMiddlePageRecyclerView           : 搜索中间页 Cachalot RecyclerView
+   - LX/1TlO; / LX/1TlM;                    : 模板选择 AB 开关 (LIZJ() 决定走 na 还是 v2)
+
+4. classes25.dex 【底部双列卡片工厂】
+   - SearchMiddleNaCardFactory              : 注册 cardType = 680883
+
+5. classes18.dex 【嵌套滚动、数据源与内置设置页】
+   - SearchMiddleNestedScrollCoordinatorLayout : 嵌套滚动父容器
+   - SearchMiddlePageDataSource             : 底部双列 C2 信息流数据源
+   - SettingsSearchMiddlePageActivity       : 内置搜索中间页设置页 (aweme://setting/search_middle_page)
+   - SwitchGuessSearchRegistry              : 内置猜你想搜开关配置 (guess_search_switch)
+
+6. classes26.dex 【官方全局业务降级开关】
+   - LX/0qql;                               : LIZ(String) 查全局降级 Set，含 "guess_you_search"
+
+7. assets/intermediate/*.json 【三套页面布局模板明文】
+   - search_main_na2.json : 纯原生三卡 [758327 历史, 166816 猜你想搜, 680883 底部双列]
+   - search_main_na.json  : 半 Lynx + 半原生混合 [type=1 Lynx(历史+POI横条+猜你想搜), 680883 底部双列]
+   - search_main_v2.json  : 纯 Lynx 单卡 [type=1 Lynx 整页]
+
+
+二、Smali 实锤的完整渲染调用链（防踩坑核心！）
+----------------------------------------------------------------------
+ContainerIntermediateFragment.onViewCreated(View, Bundle) [424 insns]:
+  1. 初始化 Cachalot 引擎 LX/0hUH。
+     注：758327 / 166816 / 680883 三个 SearchCardFactory 均通过 SPI 自动注册，默认全部可用。
+  2. 获取 FeedModel（存在关键双分支！）：
+     - 分支 A（主搜索页默认走这里，当 ZM(LX/0gtA;) == true）：
+         ① 调用 LX/0h82.LIZ()：
+            - 根据 LX/1TlO.LIZJ() 走 LX/0h81.LIZIZ 或 LX/0h82.LIZIZ；
+            - 内部先查云端 SettingsManager.getValueSafely(..., FeedModel.class, ...)，
+              若无则读 assets/intermediate/search_main_na.json 或 search_main_na2.json；
+            - 两条分支 100% 最终全部经过 LX/0hIb.LIZ(FeedModel, "general") 返回！
+         ② 若 LX/0h82.LIZ() 返回 null，才兜底调用：
+            ContainerIntermediateFragment.bN(Context, "intermediate/search_main_na.json" 或 "search_main_v2.json")
+         【踩坑警告】：分支 A 全程【不调用 Zq()】！只 Hook Zq() 在主搜索页会失效！
+     - 分支 B（当 ZM(LX/0gtA;) == false）：
+         调用 ContainerIntermediateFragment.Zq(LX/0gtA;) -> 内部同样调 LX/0h82.LIZ() 或 bN()。
+  3. 构造 Lynx GlobalProps（若 FeedModel 含 type=1 Lynx 卡片）：
+     ContainerIntermediateFragment.aN(FeedModel) -> LX/0h72.LIZ(FragmentActivity, LX/0gzM)
+       - 00b8: 若 LX/0qql.LIZ("guess_you_search") == true
+               -> GlobalProps.put("BizDowngradeSearchMiddleGuessYouSearch", 1) [官方降级位！]
+       - 02b9: 写入 gsDataObject 和 disable_get_guess_search_data_object。
+  4. 最终汇合渲染（偏移 02ea）：
+     LX/0hUH.LJJJZ(FeedModel) -> Cachalot 按 FeedModel 实例化并绑定卡片。
+
+
+三、两大精准 Hook 方案（按需求任选其一）
+----------------------------------------------------------------------
+
+【方案 1（强烈推荐）：单卡纯原生总闸 —— 彻底通杀，连「葡歌KTV」POI横条一起清空】
+原理：在 FeedModel 供给出口统一替换为只含 type=758327 (纯原生搜索历史) 的单卡 JSON，
+      强制跳过 Lynx 卡片 (type=1)、原生猜你想搜 (166816) 和底部双列瀑布流 (680883)。
+
+  Hook 点 1（主分支 + 云端配置 100% 必经）：
+    类  ：LX/0hIb;  (位于 classes19.dex)
+    方法：LIZ(Lcom/ss/ugc/android/cachalot/core/model/FeedModel;Ljava/lang/String;)Lcom/ss/ugc/android/cachalot/core/model/FeedModel;
+    DexKit 跨版本定位特征：
+      - 参数 (FeedModel, String)，返回 FeedModel
+      - 方法体引用字符串 "schema"、"channel"、"bundle"、"surl" 及 LocalTestApi.getSDTIntermediateUtils()
+    动作：当第 2 个参数 == "general" 时，afterHookedMethod 返回单卡 758327 的 FeedModel。
+
+  Hook 点 2（兜底分支）：
+    类  ：com.ss.android.ugc.aweme.discover.ui.intermediate.ContainerIntermediateFragment (classes19.dex)
+    方法：bN(Landroid/content/Context;Ljava/lang/String;)Lcom/ss/ugc/android/cachalot/core/model/FeedModel;
+    DexKit 跨版本定位特征：
+      - 参数 (Context, String)，返回 FeedModel，引用字符串 "read intermediate page config failed."
+    动作：当第 2 个参数以 "intermediate/search_main_" 开头时，返回同一份单卡 758327 FeedModel。
+
+  替换用的单卡 FeedModel JSON（源自 assets/intermediate/search_main_na2.json 裁剪，直接 Gson.fromJson 转 FeedModel.class）：
+  {
+    "business_data": [
+      { "type": 758327, "data_id": "0", "data": { "raw_data": "" } }
+    ],
+    "render_info": [
+      { "render_id": "0", "render_type": 0, "render_extra": { "card_type_name": "search_middle_na_history", "type": 758327 } }
+    ],
+    "struct": {
+      "id": "0",
+      "layout_info": {},
+      "children": [ { "id": "1", "data_id": "0", "render_id": "0" } ]
+    }
+  }
+
+
+【方案 2（温和备选）：保留原 Lynx 样式搜索历史，分别隐藏猜你想搜 + 底部双列瀑布流】
+  1. 关闭 Lynx 猜你想搜（二选一或叠加）：
+     - Hook ContainerIntermediateFragment.aN(FeedModel): JSONObject (classes19.dex，特征串 "ContainerIntermediateFragment: GlobalProps = ")
+       在 afterHookedMethod 对返回的 JSONObject 执行：
+         put("BizDowngradeSearchMiddleGuessYouSearch", 1)
+         put("disable_get_guess_search_data_object", 1)
+         remove("gsDataObject")
+     - 或 Hook LX/0qql;->LIZ(String): boolean (classes26.dex)，当参数 == "guess_you_search" 时返回 true。
+  2. 兜底关闭纯原生猜你想搜 (166816)：
+     - Hook com.ss.android.ugc.aweme.discover.ui.intermediate.SearchMidGuessSearchCard.onBindData(Object, JSONObject) (classes19.dex)
+       before 直接拦截，并将 getView() 设为 View.GONE 且 layoutParams.height = 0。
+  3. 彻底掐断底部双列瀑布流 (680883)：
+     - Hook com.ss.android.ugc.aweme.discover.ui.intermediate.SearchMiddleNaTabCard.bind(FeedStructModel, int, boolean, boolean) (classes49.dex)
+       before 直接拦截，并将 getView() 设为 View.GONE 且 layoutParams.height = 0。
+     - Hook com.ss.android.ugc.aweme.discover.ui.intermediate.tab.SearchMiddleTabPagerAdapter.getItemCount(): int (classes48.dex)
+       强制返回 0，彻底阻止底部 C2 双列 Fragment 创建与拉流请求。
