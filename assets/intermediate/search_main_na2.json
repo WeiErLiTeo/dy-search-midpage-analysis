@@ -1,0 +1,72 @@
+{
+  "business_data": [
+    {
+      "type": 758327,
+      "data_id": "0",
+      "data": {
+        "raw_data": ""
+      }
+    },
+    {
+      "type": 166816,
+      "data_id": "1",
+      "data": {
+        "raw_data": ""
+      }
+    },
+    {
+      "type": 680883,
+      "data_id": "2",
+      "data": {
+        "raw_data": ""
+      }
+    }
+  ],
+  "render_info": [
+    {
+      "render_id": "0",
+      "render_type": 0,
+      "render_extra": {
+        "card_type_name": "search_middle_na_history",
+        "type": 758327
+      }
+    },
+    {
+      "render_id": "1",
+      "render_type": 0,
+      "render_extra": {
+        "card_type_name": "search_middle_na_guess",
+        "type": 166816
+      }
+    },
+    {
+      "render_id": "2",
+      "render_type": 0,
+      "render_extra": {
+        "card_type_name": "search_mid_native_tab",
+        "type": 680883
+      }
+    }
+  ],
+  "struct": {
+    "id": "0",
+    "layout_info": {},
+    "children": [
+      {
+        "id": "1",
+        "data_id": "0",
+        "render_id": "0"
+      },
+      {
+        "id": "2",
+        "data_id": "1",
+        "render_id": "1"
+      },
+      {
+        "id": "3",
+        "data_id": "2",
+        "render_id": "2"
+      }
+    ]
+  }
+}
