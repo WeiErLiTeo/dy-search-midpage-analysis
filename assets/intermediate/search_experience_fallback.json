@@ -1,0 +1,47 @@
+{
+    "business_data": [
+        {
+            "type": 1,
+            "data_id": "0",
+            "data": {
+                "raw_data": ""
+            }
+        }
+    ],
+    "render_info": [
+        {
+            "render_id": "0",
+            "render_type": 1,
+            "render_extra": {
+                "card_type_name": "search_transfer_experience",
+                "schema": "aweme://lynxview/?channel=search_transfer_family&bundle=search_transfer_experience%2Ftemplate.js&dynamic=1&group=search_transfer_family&surl=https%3A%2F%2Flf-dy-sourcecdn-tos.bytegecko.com%2Fobj%2Fbyte-gurd-source%2Fsearch%2Ffe%2Fdouyin%2Fsearch_transfer_family%2Fsearch_transfer_experience%2Ftemplate.js",
+                "meta_data": {
+                    "ab_params": [
+                        "guess_like",
+                        "st_hide_suggest_word",
+                        "ipad_new_style",
+                        "pad_history_record_style",
+                        "enable_gray_theme",
+                        "guess_after_search_style"
+                    ],
+                    "settings": [
+                        "search_transfer_v2_page_conf",
+                        "search_middle_guess_word_count",
+                        "device_score"
+                    ]
+                }
+            }
+        }
+    ],
+    "struct": {
+        "id": "0",
+        "layout_info": {},
+        "children": [
+            {
+                "id": "1",
+                "data_id": "0",
+                "render_id": "0"
+            }
+        ]
+    }
+}
