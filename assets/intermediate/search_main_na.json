@@ -1,0 +1,120 @@
+{
+  "business_data": [
+    {
+      "type": 1,
+      "data_id": "0",
+      "data": {
+        "raw_data": ""
+      }
+    },
+    {
+      "type": 680883,
+      "data_id": "1",
+      "data": {
+        "raw_data": ""
+      }
+    }
+  ],
+  "render_info": [
+    {
+      "render_id": "0",
+      "render_type": 1,
+      "render_extra": {
+        "card_type_name": "search_transfer_main_v2",
+        "schema": "aweme://lynxview/?channel=fe_lynx_main_search_transfer_v2&bundle=search_transfer_growth%2Ftemplate.js&surl=https%3A%2F%2Flf-dy-sourcecdn-tos.bytegecko.com%2Fobj%2Fbyte-gurd-source%2Fsearch%2Ffe%2Fdouyin%2Ffe_lynx_main_search_transfer_v2%2Fsearch_transfer_growth%2Ftemplate.js&dynamic=1&bdhm_bid=search_transfer&bdhm_pid=search_transfer_growth&user_domain_storage_keys=search_transfer_feed_history&bullet_storage_keys=search_transfer_guess_search&create_view_async=1&enable_code_cache=1&enable_vsync_aligned_message_loop=1&group=search_transfer_ng&need_animated=0&ab_params=search_transfer_v2_page_conf%2Chotsearch_switchs%2Csearch_coin_task_tooltip_opt%2Cis_guess_return_refresh%2Cguess_return_refresh_delay_time%2Cuse_new_feedback_page%2Cfeedback_guide_limit_count%2Chotsearch_reverse_v3%2Cenable_more_history_page%2Csearch_guess_questionnaire%2Cenable_fix_tab_fetcher%2Cenable_search_middle_guide%2Caweme_search_app_zlink_url%2Csearch_keyboard_opt3%2Csearch_keyboard_opt3_offset%2Csimplify_transfer_guess_search%2Csearch_aweme_card_feedback%2Csearch_middle_guide_style_v2_config%2Cenable_search_middle_guide_from_homepage%2Csearch_guess_list_tabname%2Clanding_tab_guide%2Clanding_to_homepage_from_feed_transfer%2Cmore_history_with_safety_project%2Ctransfer_guess_new_style%2Csearch_rank_ui_opt%2Cenable_dynamic_context_to_lynx%2Csearch_guess_feed_questionnaire%2Cguess_sticky_config%2Cmiddle_page_rank_close%2Cdefault_user_landing_tab%2Csearch_transfer_experiments%2Cguess_search_line_opt%2Cguess_search_word_count%2Cguess_search_user_pack_count%2Cenable_search_predict_from_all_history%2Cenable_raw_text%2Cenable_history_simplify_from_all_history%2Cenable_guess_predict_from_all_history%2Cenable_middle_page_pullup_notify%2Cc2_search_trait_sequence_exp%2Csearch_transfer_history_conf%2Csearch_transfer_history_support_hotspot%2Cguess_like%2Chistory_handle_style%2Cmodule_title_size%2Chistory_default_display_num%2Chistory_max_limit_display_number%2Chr_gs_style_margin_reduce%2Cmodule_title_color%2Chistory_module_new",
+        "meta_data": {
+          "ab_params": [
+            "guess_after_search_style",
+            "enable_gray_theme",
+            "have_movie_tab",
+            "pad_history_record_style",
+            "search_transfer_city_board",
+            "demotion_type",
+            "guess_search_poi_tag",
+            "hot_list_sensitive",
+            "pass_city_board_local_cache",
+            "enable_seeding",
+            "search_transfer_seeding_tab_rank",
+            "user_new_hot_style",
+            "search_predict_enable",
+            "search_predict_from",
+            "enabled_network_opt",
+            "poi_toast_enable_from_cache",
+            "search_middle_page_words_hotspot_optimization_enabled",
+            "music_rank_list_config",
+            "history_handle_style",
+            "history_module_new",
+            "enabled_network_opt",
+            "module_title_size",
+            "module_title_color",
+            "history_default_display_num",
+            "framework_upgrade_reactLynx3",
+            "hotspot_icon_version",
+            "history_max_limit_display_number",
+            "hr_gs_style_margin_reduce",
+            "use_log_provider",
+            "hotspot_billboard_tag_opt",
+            "lynx_leak_opt_v1",
+            "is_rank_tab_from_server",
+            "rank_tab_from_server_lifecycle_type",
+            "wait_time_rank_tab_from_server",
+            "search_trending_package_simplify",
+            "calc_gs_text_render_info",
+            "gs_data_optimize",
+            "waiting_native_duration",
+            "waiting_fe_fetch_duration",
+            "close_personal_gs_refresh_opt",
+            "food_billboard_style_opt",
+            "show_theme_billboard",
+            "gs_skeleton_opt",
+            "hotspot_billboard_style_opt",
+            "search_transfer_feed_prefetch_config",
+            "search_transfer_feed_prefetch_map",
+            "manual_search_excitation",
+            "search_transfer_use_container_ab_params",
+            "vertical_intent_search_strategy",
+            "is_new_perf_track",
+            "history_pad_old_sty",
+            "enable_gs_feedback_entry",
+            "feedback_refresh_gs",
+            "enable_guess_list",
+            "rank_render_wait_timeout",
+            "device_score_scope",
+            "enable_overlay_ng",
+            "viewappear_report_gs_log"
+          ],
+          "settings": [
+            "search_transfer_v2_page_conf",
+            "search_middle_guess_word_count",
+            "hotsearch_switchs",
+            "hot_tab_sub_num"
+          ]
+        }
+      }
+    },
+    {
+      "render_id": "1",
+      "render_type": 0,
+      "render_extra": {
+        "card_type_name": "search_mid_native_tab",
+        "type": 680883
+      }
+    }
+  ],
+  "struct": {
+    "id": "0",
+    "layout_info": {},
+    "children": [
+      {
+        "id": "1",
+        "data_id": "0",
+        "render_id": "0"
+      },
+      {
+        "id": "2",
+        "data_id": "1",
+        "render_id": "1"
+      }
+    ]
+  }
+}
