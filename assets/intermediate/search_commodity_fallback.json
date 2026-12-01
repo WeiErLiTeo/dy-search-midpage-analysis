@@ -1,0 +1,77 @@
+{
+  "business_data": [
+    {
+      "type": 1,
+      "data_id": "0",
+      "data": {
+        "raw_data": ""
+      }
+    }
+  ],
+  "render_info": [
+    {
+      "render_id": "0",
+      "render_type": 1,
+      "render_extra": {
+        "card_type_name": "search_transfer_commodity",
+        "schema": "aweme://lynxview/?channel=fe_lynx_main_search_transfer_commodity_v2&bundle=template.js&dynamic=1&group=fe_lynx_main_search_transfer_commodity&hide_loading=1&webview_clear_color=1&fallback_url=https%3A%2F%2Faweme.snssdk.com%2Fsearch_h5%2Fpages%2Fsearch_transfer_commodity%2Findex.html&hide_source=1&source_text_color=00000000&surl=https%3A%2F%2Flf-dy-sourcecdn-tos.bytegecko.com%2Fobj%2Fbyte-gurd-source%2Fsearch%2Ffe%2Fdouyin%2Ffe_lynx_main_search_transfer_commodity_v2%2Ftemplate.js",
+        "meta_data": {
+          "ab_params": [
+            "stc_suggest_word_disable_cache",
+            "ecom_center_show_search_suggest_word",
+            "product_detail_show_search_suggest_word",
+            "is_gs_refresh_available",
+            "search_product_detail_guess_you_like",
+            "commodity_history_live_tag",
+            "ecom_suggest_word_block_ui",
+            "disable_commodity_guess_search_module",
+            "commodity_product_detail_hr_line",
+            "commodity_new_size_and_spacing",
+            "commodity_new_history_bubble_style",
+            "guess_word_style",
+            "weaken_history_word_title",
+            "weaken_guess_word_title",
+            "weaken_history_word",
+            "weaken_guess_word",
+            "maxline_history_word",
+            "expend_click_area",
+            "fontsize_history_word",
+            "fontsize_guess_word",
+            "commodity_history_number",
+            "category_line_nums",
+            "category_position",
+            "search_ecom_new_hot_board_enable",
+            "search_ecom_hot_board_style",
+            "guess_search_layout_style",
+            "newer_area_ui_style",
+            "newer_area_position",
+            "search_transfer_commodity_new_ui",
+            "disable_guess_search_anchor",
+            "search_ecom_hot_board_enable",
+            "switch_ecom_path",
+            "ab_params_to_service",
+            "ecom_search_middle_ban_banner",
+            "search_transfer_commodity_ui_2024_q2",
+            "guess_search_words_count",
+            "ecom_search_mid_page_bff_v1",
+            "enable_new_design_era"
+          ],
+          "settings": [
+            "search_transfer_commodity_history_conf"
+          ]
+        }
+      }
+    }
+  ],
+  "struct": {
+    "id": "0",
+    "layout_info": {},
+    "children": [
+      {
+        "id": "1",
+        "data_id": "0",
+        "render_id": "0"
+      }
+    ]
+  }
+}
